@@ -9,6 +9,12 @@ const rows = [
 ]
 export default function Sidebar() {
   const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'gold')
+  const changeTheme = next => {
+    document.documentElement.dataset.theme = next
+    localStorage.setItem('portfolio-theme', next)
+    setTheme(next)
+  }
   return (
     <aside className={'side card' + (open ? ' open' : '')}>
       <div className="s-top">
@@ -32,6 +38,14 @@ export default function Sidebar() {
           <li><a className="ibox" href={person.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon n="github" size={18} /></a></li>
           <li><a className="ibox" href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon n="linkedin" size={18} /></a></li>
         </ul>
+        <div className="theme-picker" aria-label="Choose accent theme">
+          <small>Accent</small>
+          <div className="theme-options">
+            {['gold', 'mint', 'sky'].map(x => (
+              <button key={x} className={'theme-dot ' + x + (theme === x ? ' selected' : '')} onClick={() => changeTheme(x)} aria-label={`${x} theme`} aria-pressed={theme === x} />
+            ))}
+          </div>
+        </div>
         <div className="side-foot">
           <p className="status">Open to internships and junior roles</p>
           <a className="btn full solid" href="#contact"><Icon n="send" size={18} />Hire me</a>

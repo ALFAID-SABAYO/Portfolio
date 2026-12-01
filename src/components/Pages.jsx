@@ -9,7 +9,16 @@ export function About() {
   return (
     <article>
       <Title>About me</Title>
+      <div className="profile-intro">
+        <span className="eyebrow">Developer profile · 2026</span>
+        <p className="profile-lede">I design and build dependable web products from interface to API.</p>
+      </div>
       <div className="text">{about.map(t => <p key={t}>{t}</p>)}</div>
+      <div className="proof-strip" aria-label="Professional focus">
+        <div><strong>02</strong><span>Years learning by building</span></div>
+        <div><strong>03</strong><span>Product areas explored</span></div>
+        <div><strong>∞</strong><span>Curiosity for better systems</span></div>
+      </div>
       <h3 className="sub">What I do</h3>
       <ul className="doing">
         {doing.map(d => (
@@ -68,11 +77,13 @@ function Modal({ p, onClose }) {
         <button className="close" onClick={onClose} aria-label="Close"><Icon n="x" size={18} /></button>
         <Thumb p={p} />
         <h3>{p.name}</h3>
-        <p className="muted">{p.kind}. {p.type}.</p>
+        <p className="muted">{p.kind}. {p.type}{!p.repo && ' · Private repository'}.</p>
         <ul>{p.points.map(x => <li key={x}>{x}</li>)}</ul>
         <div className="pills">{p.stack.map(s => <span key={s}>{s}</span>)}</div>
         <div className="mbtns">
-          <a className="btn" href={p.repo} target="_blank" rel="noopener noreferrer"><Icon n="github" size={18} />View code</a>
+          {p.repo
+            ? <a className="btn" href={p.repo} target="_blank" rel="noopener noreferrer"><Icon n="github" size={18} />View code</a>
+            : <span className="private-note"><Icon n="lock" size={16} />Code private</span>}
           {p.live && <a className="btn" href={p.live} target="_blank" rel="noopener noreferrer"><Icon n="out" size={18} />Live demo</a>}
         </div>
       </div>
@@ -95,7 +106,7 @@ export function Portfolio() {
       <ul className="proj-grid">
         {list.map(p => (
           <li key={p.name}><button className="proj" onClick={() => setSel(p)}>
-            <Thumb p={p} /><h4>{p.name}</h4><p className="muted">{p.cats[0]}</p></button></li>
+            <Thumb p={p} /><h4>{p.name}</h4><p className="muted">{p.repo ? p.cats[0] : `Private · ${p.cats[0]}`}</p></button></li>
         ))}
       </ul>
       {sel && <Modal p={sel} onClose={() => setSel(null)} />}
