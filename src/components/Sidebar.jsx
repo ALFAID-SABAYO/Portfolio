@@ -35,7 +35,7 @@ export default function Sidebar() {
         <div className="side-foot">
           <p className="status">Open to internships and junior roles</p>
           <a className="btn full solid" href="#contact"><Icon n="send" size={18} />Hire me</a>
-          <a className="btn full" href="/ALFAID_CV.pdf" download><Icon n="dl" size={18} />Download CV</a>
+          <a className="btn full" href="/Alfaid_Junior_Web_Dev_CV.pdf" download><Icon n="dl" size={18} />Download CV</a>
         </div>
       </div>
     </aside>

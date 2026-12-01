@@ -28,7 +28,7 @@ export function Hero() {
         <p className="lead">Final-year Computer Science student at SZABIST. I build full stack web apps with <b>React, Next.js, Node.js and ASP.NET Core</b>.</p>
         <div className="cta">
           <a className="btn p" href="#work">See my work</a>
-          <a className="btn s" href="/ALFAID_CV.pdf" download>Download CV</a>
+          <a className="btn s" href="/Alfaid_Junior_Web_Dev_CV.pdf" download>Download CV</a>
         </div>
       </div>
       <div className="stage">

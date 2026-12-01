@@ -47,7 +47,7 @@ export function Footer() {
       <div className="f">
         <a href="https://github.com/ALFAID-SABAYO" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="/ALFAID_CV.pdf" download>Download CV</a>
+        <a href="/Alfaid_Junior_Web_Dev_CV.pdf" download>Download CV</a>
         <span>Karachi, Pakistan</span>
       </div>
     </div></footer>

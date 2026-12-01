@@ -46,7 +46,7 @@ export function Resume() {
           <div className="card" key={h}><h4>{h}</h4><div className="pills">{list.map(x => <span key={x}>{x}</span>)}</div></div>
         ))}
       </div>
-      <a className="btn" href="/ALFAID_CV.pdf" download><Icon n="dl" size={18} />Download CV</a>
+      <a className="btn" href="/Alfaid_Junior_Web_Dev_CV.pdf" download><Icon n="dl" size={18} />Download CV</a>
     </article>
   )
 }
